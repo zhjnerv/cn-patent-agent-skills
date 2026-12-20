@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## [0.4.1] - 2026-12-20
+
+### 修复
+- `.github/workflows/ci.yml` 在 `jobs.verify` 下启用 `PYTHONUTF8=1`，解决 `windows-latest` 默认 `cp1252` 编码导致中文 JSON 输出失败的问题。
+- 附图稳定性夹具测试（`tests/domain_fixture_materialize.py`、`tests/test_patent_drawing_stability_fixtures.py`、`tests/test_patent_diagram_generator_zh_v2.py`）在无外部 `drawio-skill` 的环境中仅向子进程 `CN_PATENT_DRAWIO_SKILL_DIR` 注入纯 ASCII 受控桩，本机已安装时仍走真实检查，确保 Ubuntu 与 Windows 双平台 CI 完整执行稳定性验证。
+- 清理 `tests/test_style_analyzer_smoke.py` 失败分支残留的 `return False` 并显式指定 `encoding="utf-8"`，消除 `PytestReturnNotNoneWarning`。
+
 ## [0.4.0] - 2026-12-20
 
 - 审稿版 DOCX 待决项由黄底正文段落改为标准 Word 审阅批注（`word/comments.xml`，默认批注人 `Mr.Smith`，支持 `--comment-author`），不打断正文排版与分页；提交版禁止包含任何批注。`verify_docx_assembly.py` 核验批注引用完整性、作者及无内部特征代码。
