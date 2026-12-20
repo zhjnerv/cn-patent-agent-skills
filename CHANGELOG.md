@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [0.4.0] - 2026-12-20
+
 - 审稿版 DOCX 待决项由黄底正文段落改为标准 Word 审阅批注（`word/comments.xml`，默认批注人 `Mr.Smith`，支持 `--comment-author`），不打断正文排版与分页；提交版禁止包含任何批注。`verify_docx_assembly.py` 核验批注引用完整性、作者及无内部特征代码。
 - 面向人工阅读的待决内容全面去除 `F000` 内部特征代码：`build_feature_ledger.py` 与 `validate_inventive_step_map.py` 改用区别特征名称；`collect_pending_decisions.py` 新增 `--feature-ledger` 映射替换并拒绝未映射代码；DOCX 组装入口与复验拦截裸露 `F\d{3}`。
 - 外部 `drawio-skill validate.py` 调用改为 `--json` 分级分流：仅结构错误与核心几何警告（重叠、穿节点、线交叉、压缩、负坐标/零尺寸）触发 `DRAWING-LINT` 阻断，上游新增启发式警告（如 `W-DECISION-EXIT`）记录到 `non_blocking_warnings`，避免外部版本迭代击穿正例验收。
