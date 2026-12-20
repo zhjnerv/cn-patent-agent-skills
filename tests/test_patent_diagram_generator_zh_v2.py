@@ -74,10 +74,10 @@ def _drawio_cli_available() -> bool:
 DRAWIO_CLI_AVAILABLE = _drawio_cli_available()
 
 
-def run(script: Path, *args: str) -> subprocess.CompletedProcess[str]:
+def run(script: Path, *args: str, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, str(script), *args], cwd=ROOT,
-        capture_output=True, text=True, encoding="utf-8", check=False,
+        capture_output=True, text=True, encoding="utf-8", env=env, check=False,
     )
 
 
@@ -789,13 +789,14 @@ def test_stability_checker_has_positive_and_negative_evidence(constraint_id, obs
         and constraint_id in case["constraint_ids"]
     ]
     assert positives and negatives
-    positive = run(STABILITY_CHECKER, *expand(positives[0]))
+    env = domain_fixtures.stability_checker_env(tmp_path)
+    positive = run(STABILITY_CHECKER, *expand(positives[0]), env=env)
     assert positive.returncode == 0, positive.stdout + positive.stderr
     positive_payload = json.loads(positive.stdout.splitlines()[-1])
     assert positive_payload["passed_constraint_ids"] == [constraint_id]
     assert positive_payload["measurements"][constraint_id][measurement] is True
 
-    negative = run(STABILITY_CHECKER, *expand(negatives[0]))
+    negative = run(STABILITY_CHECKER, *expand(negatives[0]), env=env)
     assert negative.returncode == 3, negative.stdout + negative.stderr
     negative_payload = json.loads(negative.stdout.splitlines()[-1])
     assert negative_payload["failed_constraint_ids"] == [constraint_id]
