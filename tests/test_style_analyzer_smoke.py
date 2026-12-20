@@ -196,14 +196,10 @@ def test_style_analyzer():
             if not check:
                 all_passed = False
 
-        if all_passed:
-            print("\n[PASS] All tests passed")
-            return True
-        else:
-            print("\n[FAIL] Some tests failed")
-            return False
+        assert all_passed, "风格分析器存在未通过的检查项"
+        print("\n[PASS] All tests passed")
 
 
 if __name__ == "__main__":
-    success = test_style_analyzer()
-    sys.exit(0 if success else 1)
+    test_style_analyzer()
+    sys.exit(0)
